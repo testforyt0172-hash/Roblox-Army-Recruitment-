@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>United States Army | Roblox Community Recruitment</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" id="homeLink"><span class="crest">★</span><span><b>UNITED STATES ARMY</b><small>ROBLOX COMMUNITY • RECRUITMENT PORTAL</small></span></a>
+  <nav><a href="#about">About</a><a href="#login" id="navLogin">Sign in</a><button class="linklike hidden" id="logoutBtn">Sign out</button></nav>
+</header>
+<main>
+  <section id="hero" class="hero">
+    <div class="eyebrow">HONOUR • DUTY • COMMITMENT</div>
+    <h1>Serve with <em>purpose.</em></h1>
+    <p class="lead">Apply to join our Roblox military roleplay community. Applications are reviewed by our recruitment team.</p>
+    <div class="actions"><a class="button primary" href="#login">Applicant sign in</a><a class="button secondary" href="#about">Learn more</a></div>
+    <div class="notice">Independent Roblox community. This is not an official United States Government or U.S. Army website.</div>
+  </section>
+
+  <section id="about" class="panel about">
+    <div><div class="eyebrow">RECRUITMENT</div><h2>Ready to take the next step?</h2><p>Accounts are issued by the recruitment team. If you have been given a username and temporary password, sign in to complete your application.</p></div>
+    <div class="values"><div><b>01</b><span>Integrity</span></div><div><b>02</b><span>Teamwork</span></div><div><b>03</b><span>Commitment</span></div></div>
+  </section>
+
+  <section id="login" class="panel auth">
+    <div class="section-heading"><div class="eyebrow">SECURE ACCESS</div><h2>Portal sign in</h2><p>Use the account details supplied by the recruitment team.</p></div>
+    <form id="loginForm" class="form">
+      <label>Username<input name="username" autocomplete="username" required maxlength="40"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button primary full" type="submit">Sign in <span>→</span></button>
+      <p class="form-message" id="loginMessage" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="changePassword" class="panel hidden">
+    <div class="section-heading"><div class="eyebrow">ACCOUNT SECURITY</div><h2>Set a new password</h2><p>You must replace your temporary password before continuing.</p></div>
+    <form id="passwordForm" class="form">
+      <label>New password<input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
+      <label>Confirm new password<input name="confirm" type="password" minlength="12" autocomplete="new-password" required></label>
+      <button class="button primary full">Update password</button><p class="form-message" id="passwordMessage"></p>
+    </form>
+  </section>
+
+  <section id="applicant" class="hidden">
+    <div class="welcome"><div><div class="eyebrow">APPLICANT AREA</div><h2>Welcome, <span id="applicantName"></span></h2><p>Manage your recruitment application below.</p></div><span class="status" id="appStatus">No application</span></div>
+    <div class="dashboard-grid">
+      <article class="panel"><div class="eyebrow">YOUR APPLICATION</div><h3>Recruitment application</h3><p>Complete the application form and submit it for review.</p><button class="button primary" id="openApplication">Open application</button></article>
+      <article class="panel"><div class="eyebrow">REVIEW STATUS</div><h3 id="statusTitle">Not submitted</h3><p id="statusText">Your application status will appear here.</p></article>
+      <article class="panel"><div class="eyebrow">AGE CHECK</div><h3 id="verificationTitle">Not reviewed</h3><p>Contact the recruitment team for the approved, privacy-preserving age-check process. Do not upload identity documents or private photographs to this portal.</p></article>
+    </div>
+    <section id="applicationPanel" class="panel hidden">
+      <div class="section-heading"><div class="eyebrow">APPLICATION FORM</div><h2>Recruitment application</h2><p>Complete every required field accurately.</p></div>
+      <form id="applicationForm" class="form wide">
+        <h3>I. Personal information</h3>
+        <div class="form-grid">
+          <label>Roblox username<input name="roblox_username" required maxlength="40"></label>
+          <label>Roblox User ID<input name="roblox_user_id" required inputmode="numeric" maxlength="24"></label>
+          <label>Discord username<input name="discord_username" required maxlength="80"></label>
+          <label>Age<input name="age" type="number" min="13" max="99" required></label>
+          <label>Country of residence<input name="country" required maxlength="80"></label>
+          <label>Current timezone<input name="timezone" required maxlength="80" placeholder="e.g. Europe/London"></label>
+          <label class="span2">Email for application correspondence<input name="email" type="email" required maxlength="254"></label>
+        </div>
+        <h3>II. Previous experience</h3>
+        <label>Previous Roblox military experience?<textarea name="experience" required rows="3" maxlength="1500"></textarea></label>
+        <label>Have you held leadership positions in other groups?<textarea name="leadership" required rows="3" maxlength="1500"></textarea></label>
+        <label>Which position are you applying for?<input name="position" required maxlength="100"></label>
+        <h3>III. Application questions</h3>
+        <label>Why do you want to join the US Army Roblox community?<textarea name="why_join" required rows="4" maxlength="2500"></textarea></label>
+        <label>What makes you suitable for this position?<textarea name="suitability" required rows="4" maxlength="2500"></textarea></label>
+        <label>How active can you be?<textarea name="activity" required rows="3" maxlength="1500"></textarea></label>
+        <div class="notice">Submission does not guarantee acceptance. Applications are reviewed by the recruitment team. Never provide passwords, login codes, government ID or private account credentials.</div>
+        <label class="check"><input type="checkbox" required> I confirm that my answers are accurate and that I understand the applicant guidance.</label>
+        <button class="button primary" type="submit">Submit application →</button><p class="form-message" id="applicationMessage"></p>
+      </form>
+    </section>
+  </section>
+
+  <section id="admin" class="hidden">
+    <div class="welcome"><div><div class="eyebrow">RECRUITMENT STAFF</div><h2>Administration</h2><p>Manage accounts and review submitted applications.</p></div><span class="status">Administrator</span></div>
+    <div class="stats"><div class="panel"><small>Total applications</small><b id="totalCount">0</b></div><div class="panel"><small>Pending review</small><b id="pendingCount">0</b></div><div class="panel"><small>Accepted</small><b id="acceptedCount">0</b></div></div>
+    <section class="panel">
+      <div class="section-heading"><div class="eyebrow">ACCOUNT MANAGEMENT</div><h2>Create applicant account</h2><p>Generate credentials and provide them privately to the applicant.</p></div>
+      <form id="createUserForm" class="inline-form"><label>Optional username prefix<input name="prefix" maxlength="16" placeholder="applicant"></label><button class="button primary">Create account</button></form>
+      <div id="createdCredentials" class="credential-box hidden"></div>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><div class="eyebrow">CASE MANAGEMENT</div><h2>Applications</h2></div>
+      <div id="applicationList" class="application-list">Loading…</div>
+    </section>
+    <section class="panel hidden" id="reviewPanel">
+      <div class="section-heading"><div class="eyebrow">APPLICATION REVIEW</div><h2 id="reviewTitle">Applicant</h2></div>
+      <div id="reviewDetails" class="review-details"></div>
+      <label>Internal review note<textarea id="reviewNote" rows="3" maxlength="2000"></textarea></label>
+      <div class="actions"><button class="button primary" data-status="accepted">Accept</button><button class="button secondary" data-status="rejected">Reject</button><button class="button muted" data-status="pending">Return to pending</button></div>
+      <p class="form-message" id="reviewMessage"></p>
+    </section>
+  </section>
+</main>
+<footer><span>HONOUR • DUTY • COMMITMENT</span><small>Independent Roblox community recruitment portal · Not affiliated with the U.S. Government.</small></footer>
+<script src="config.js"></script><script src="assets/app.js"></script>
+</body></html>
