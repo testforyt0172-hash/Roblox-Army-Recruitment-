@@ -60,7 +60,7 @@
           <label>Roblox username<input name="roblox_username" required maxlength="40"></label>
           <label>Roblox User ID<input name="roblox_user_id" required inputmode="numeric" maxlength="24"></label>
           <label>Discord username<input name="discord_username" required maxlength="80"></label>
-          <label>Age<input name="age" type="number" min="13" max="99" required></label>
+          <label>Age<input name="age" type="number" min="1" max="99" required></label>
           <label>Country of residence<input name="country" required maxlength="80"></label>
           <label>Current timezone<input name="timezone" required maxlength="80" placeholder="e.g. Europe/London"></label>
           <label class="span2">Email for application correspondence<input name="email" type="email" required maxlength="254"></label>
@@ -96,7 +96,17 @@
       <div class="section-heading"><div class="eyebrow">APPLICATION REVIEW</div><h2 id="reviewTitle">Applicant</h2></div>
       <div id="reviewDetails" class="review-details"></div>
       <label>Internal review note<textarea id="reviewNote" rows="3" maxlength="2000"></textarea></label>
-      <div class="actions"><button class="button primary" data-status="accepted">Accept</button><button class="button secondary" data-status="rejected">Reject</button><button class="button muted" data-status="pending">Return to pending</button></div>
+      <div class="actions"><button class="button primary" data-status="accepted">Accept application</button><button class="button secondary" data-status="rejected">Reject application</button><button class="button muted" data-status="pending">Return to pending</button></div>
+      <div class="detail" style="margin-top:1rem">
+        <small>AGE CHECK STATUS</small>
+        <p id="adminVerificationStatus">Not reviewed</p>
+        <p>Record the outcome of your approved privacy-preserving age-check process. Do not upload or store face photographs or identity documents in this portal.</p>
+        <div class="actions">
+          <button class="button primary" id="verificationAccept" type="button">Mark age check accepted</button>
+          <button class="button secondary" id="verificationReject" type="button">Mark age check rejected</button>
+          <button class="button muted" id="verificationReset" type="button">Reset age check</button>
+        </div>
+      </div>
       <p class="form-message" id="reviewMessage"></p>
     </section>
   </section>
