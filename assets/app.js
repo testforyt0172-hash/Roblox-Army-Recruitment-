@@ -29,15 +29,37 @@
  $("logoutBtn").addEventListener("click",async()=>{try{await request("/api/logout",{method:"POST",body:"{}"})}catch{}me=null;csrf="";$("navLogin").classList.remove("hidden");renderLogin()});
  $("openApplication").addEventListener("click",()=>{$("applicationPanel").classList.toggle("hidden")});
  $("applicationForm").addEventListener("submit",async e=>{e.preventDefault();msg("applicationMessage","Submitting…");try{await request("/api/application",{method:"POST",body:JSON.stringify(formData(e.target))});msg("applicationMessage","Application submitted successfully.");await loadApplicant()}catch(err){msg("applicationMessage",err.message)}});
- async function loadApplicant(){const d=await request("/api/application",{method:"GET",headers:{}});$("appStatus").textContent=d.application?.status||"Not submitted";$("statusTitle").textContent=d.application?.status||"Not submitted";$("statusText").textContent=d.application?.review_note||"Your application is awaiting review."; $("verificationTitle").textContent=d.verification_status||"Not reviewed";if(d.application){$("applicationPanel").classList.add("hidden")}}
+ async function loadApplicant(){
+  const d=await request("/api/application",{method:"GET",headers:{}});
+  const status=d.application?.status||"Not submitted";
+  $("appStatus").textContent=status;
+  $("statusTitle").textContent=status;
+  const statusMessages={pending:"Your application is awaiting review.",accepted:"Your application has been accepted.",rejected:"Your application was not accepted."};
+  $("statusText").textContent=d.application?.review_note||statusMessages[status]||"Submit an application to see its status here.";
+  const verification=d.verification_status||"not reviewed";
+  $("verificationTitle").textContent=verification.charAt(0).toUpperCase()+verification.slice(1);
+  if(d.application){$("applicationPanel").classList.add("hidden")}
+ }
  async function loadAdmin(){const d=await request("/api/admin/applications",{method:"GET",headers:{}});const apps=d.applications||[];$("totalCount").textContent=apps.length;$("pendingCount").textContent=apps.filter(a=>a.status==="pending").length;$("acceptedCount").textContent=apps.filter(a=>a.status==="accepted").length;
   $("applicationList").innerHTML="";if(!apps.length){$("applicationList").textContent="No applications have been submitted yet.";return}
-  apps.forEach(a=>{const row=document.createElement("div");row.className="application-row";const info=document.createElement("div");const b=document.createElement("b");b.textContent=a.username+" · "+a.roblox_username;const sm=document.createElement("small");sm.textContent=`${a.position} · ${a.status} · ${new Date(a.updated_at).toLocaleString()}`;info.append(b,sm);const btn=document.createElement("button");btn.className="button secondary";btn.textContent="Review";btn.addEventListener("click",()=>review(a.id));row.append(info,btn);$("applicationList").append(row)})
+  apps.forEach(a=>{const row=document.createElement("div");row.className="application-row";const info=document.createElement("div");const b=document.createElement("b");b.textContent=a.username+" · "+a.roblox_username;const sm=document.createElement("small");sm.textContent=`${a.position} · Application: ${a.status} · Age check: ${a.verification_status||"not reviewed"} · ${new Date(a.updated_at).toLocaleString()}`;info.append(b,sm);const btn=document.createElement("button");btn.className="button secondary";btn.textContent="Review";btn.addEventListener("click",()=>review(a.id));row.append(info,btn);$("applicationList").append(row)})
  }
  $("createUserForm").addEventListener("submit",async e=>{e.preventDefault();try{const d=await request("/api/admin/users",{method:"POST",body:JSON.stringify(formData(e.target))});const box=$("createdCredentials");box.classList.remove("hidden");box.textContent=`New applicant account — Username: ${d.username} | Temporary password: ${d.temporary_password}. Copy these details now; the password is only shown once.`;e.target.reset()}catch(err){alert(err.message)}});
- async function review(id){selectedId=id;const d=await request(`/api/admin/applications/${id}`,{method:"GET",headers:{}});$("reviewPanel").classList.remove("hidden");$("reviewTitle").textContent=`${d.application.username} · ${d.application.roblox_username}`;$("reviewNote").value=d.application.review_note||"";$("reviewDetails").innerHTML="";
+ async function review(id){selectedId=id;const d=await request(`/api/admin/applications/${id}`,{method:"GET",headers:{}});$("reviewPanel").classList.remove("hidden");$("reviewTitle").textContent=`${d.application.username} · ${d.application.answers.roblox_username||"Applicant"}`;$("reviewNote").value=d.application.review_note||"";$("adminVerificationStatus").textContent=d.application.verification_status||"not reviewed";$("reviewDetails").innerHTML="";
   Object.entries(d.application.answers).forEach(([k,v])=>{const card=document.createElement("div");card.className="detail";const sm=document.createElement("small");sm.textContent=k.replaceAll("_"," ");const p=document.createElement("p");p.textContent=v;card.append(sm,p);$("reviewDetails").append(card)});$("reviewPanel").scrollIntoView({behavior:"smooth"})
  }
  $("reviewPanel").querySelectorAll("[data-status]").forEach(btn=>btn.addEventListener("click",async()=>{if(!selectedId)return;try{await request(`/api/admin/applications/${selectedId}/status`,{method:"POST",body:JSON.stringify({status:btn.dataset.status,review_note:$("reviewNote").value})});msg("reviewMessage","Application status updated.");await loadAdmin()}catch(e){msg("reviewMessage",e.message)}}));
+ async function setVerification(status){
+  if(!selectedId)return;
+  try{
+   const d=await request(`/api/admin/applications/${selectedId}/verification`,{method:"POST",body:JSON.stringify({status})});
+   $("adminVerificationStatus").textContent=d.verification_status;
+   msg("reviewMessage","Age-check status updated.");
+   await loadAdmin();
+  }catch(e){msg("reviewMessage",e.message)}
+ }
+ $("verificationAccept").addEventListener("click",()=>setVerification("accepted"));
+ $("verificationReject").addEventListener("click",()=>setVerification("rejected"));
+ $("verificationReset").addEventListener("click",()=>setVerification("not reviewed"));
  refresh();
 })();
